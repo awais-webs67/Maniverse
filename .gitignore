@@ -1,0 +1,22 @@
+# ==============================================================================
+# MANIVERSE — Git Ignore Rules
+# Keeps proposal documents, environment secrets, and local OS files out of Git.
+# ==============================================================================
+
+# Local proposal & academic planning binaries
+MANIVERSE_ICT313_Project_Proposal_.docx
+*.docx
+
+# Local environment secrets (optional AI API key / local DB overrides)
+.env
+.env.local
+
+# Local logs, temporary caches, and OS metadata
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
