@@ -15,9 +15,9 @@ USE `maniverse`;
 -- -----------------------------------------------------------------------------
 INSERT INTO `users` (`name`, `email`, `password_hash`, `phone`, `role`, `marketing_opt_in`)
 VALUES
-    ('Qurat Ul Ain (Owner)', 'owner@maniverse.com.au', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0412 345 678', 'admin', 0),
-    ('Sophia Bennett', 'sophia@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0423 891 024', 'customer', 1)
-ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+    ('Qurat Ul Ain (Owner)', 'owner@maniverse.com.au', '$2y$12$LUHV53U/2m/0Adovj/a4FOejbJMkSOR7S7BAqA6x6w8MAuYLrqO46', '0412 345 678', 'admin', 0),
+    ('Sophia Bennett', 'sophia@example.com', '$2y$12$HCR0kte9xRpZynU/Zmo3WelrC26b3Xw2u7wC4px1BhoC5Mpq27Imm', '0423 891 024', 'customer', 1)
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `password_hash` = VALUES(`password_hash`);
 
 -- -----------------------------------------------------------------------------
 -- 2. SIGNATURE PRESS-ON NAIL COLLECTIONS

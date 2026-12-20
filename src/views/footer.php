@@ -32,10 +32,12 @@ declare(strict_types=1);
                 <div>
                     <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#c9a489] mb-4">Explore</h2>
                     <ul class="space-y-2.5 text-sm text-[#e8d8dd] list-none p-0 m-0">
-                        <li><a href="<?= e(url('index.php#bestsellers')) ?>" class="hover:text-white transition-colors">Ready-to-Wear Press-Ons</a></li>
-                        <li><a href="<?= e(url('index.php#shade-stage')) ?>" class="hover:text-white transition-colors">Interactive Shade &amp; Camera Try-On</a></li>
-                        <li><a href="<?= e(url('index.php#three-doors')) ?>" class="hover:text-white transition-colors">Bespoke Custom Nail Quotes</a></li>
-                        <li><a href="<?= e(url('index.php#quick-book')) ?>" class="hover:text-white transition-colors">Private Salon Booking</a></li>
+                        <li><a href="<?= e(url('shop.php')) ?>" class="hover:text-white transition-colors">Ready-to-Wear Press-Ons</a></li>
+                        <li><a href="<?= e(url('try-on.php')) ?>" class="hover:text-white transition-colors">Live Camera Virtual Try-On</a></li>
+                        <li><a href="<?= e(url('custom-request.php')) ?>" class="hover:text-white transition-colors">Bespoke Custom Nail Quotes</a></li>
+                        <li><a href="<?= e(url('book.php')) ?>" class="hover:text-white transition-colors">Private Salon Booking</a></li>
+                        <li><a href="<?= e(url('gallery.php')) ?>" class="hover:text-white transition-colors">Lookbook Gallery</a></li>
+                        <li><a href="<?= e(url('contact.php')) ?>" class="hover:text-white transition-colors">Contact &amp; FAQ</a></li>
                     </ul>
                 </div>
 

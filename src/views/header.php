@@ -58,17 +58,18 @@ $cartQty     = cart_count();
             <!-- Desktop Primary Navigation (Visible >= 1024px) -->
             <nav class="mv-nav-desktop" aria-label="Primary Navigation">
                 <a href="<?= e(url('index.php')) ?>" class="mv-nav-link" <?= $activePage === 'home' ? 'aria-current="page"' : '' ?>>Home</a>
-                <a href="<?= e(url('index.php#bestsellers')) ?>" class="mv-nav-link" <?= $activePage === 'shop' ? 'aria-current="page"' : '' ?>>Shop Press-Ons</a>
-                <a href="<?= e(url('index.php#shade-stage')) ?>" class="mv-nav-link" <?= $activePage === 'try-on' ? 'aria-current="page"' : '' ?>>Live Try-On</a>
-                <a href="<?= e(url('index.php#three-doors')) ?>" class="mv-nav-link" <?= $activePage === 'custom' ? 'aria-current="page"' : '' ?>>Custom Nails</a>
-                <a href="<?= e(url('index.php#quick-book')) ?>" class="mv-nav-link" <?= $activePage === 'book' ? 'aria-current="page"' : '' ?>>Book Salon</a>
-                <a href="<?= e(url('index.php#atelier-promise')) ?>" class="mv-nav-link" <?= $activePage === 'gallery' ? 'aria-current="page"' : '' ?>>Lookbook</a>
+                <a href="<?= e(url('shop.php')) ?>" class="mv-nav-link" <?= $activePage === 'shop' ? 'aria-current="page"' : '' ?>>Shop Press-Ons</a>
+                <a href="<?= e(url('try-on.php')) ?>" class="mv-nav-link" <?= $activePage === 'try-on' ? 'aria-current="page"' : '' ?>>Live Camera Try-On</a>
+                <a href="<?= e(url('custom-request.php')) ?>" class="mv-nav-link" <?= $activePage === 'custom' ? 'aria-current="page"' : '' ?>>Custom Nails</a>
+                <a href="<?= e(url('book.php')) ?>" class="mv-nav-link" <?= $activePage === 'book' ? 'aria-current="page"' : '' ?>>Book Salon</a>
+                <a href="<?= e(url('gallery.php')) ?>" class="mv-nav-link" <?= $activePage === 'gallery' ? 'aria-current="page"' : '' ?>>Gallery</a>
+                <a href="<?= e(url('contact.php')) ?>" class="mv-nav-link" <?= $activePage === 'contact' ? 'aria-current="page"' : '' ?>>Contact</a>
             </nav>
 
             <!-- Right Utility Actions (Account, Cart, Mobile Drawer Trigger) -->
             <div class="flex items-center gap-1 sm:gap-2">
                 <!-- Account / Owner Dashboard Link -->
-                <a href="<?= e($user ? ($user['role'] === 'admin' ? url('admin/index.php') : url('account.php')) : url('index.php#quick-book')) ?>"
+                <a href="<?= e($user ? ($user['role'] === 'admin' ? url('admin/index.php') : url('account.php')) : url('login.php')) ?>"
                    class="mv-icon-btn"
                    aria-label="<?= e($user ? 'My Account (' . $user['name'] . ')' : 'Sign in or Register') ?>">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -78,7 +79,7 @@ $cartQty     = cart_count();
                 </a>
 
                 <!-- Shopping Bag Button with Live Counter -->
-                <a href="<?= e(url('index.php#bestsellers')) ?>" class="mv-icon-btn" aria-label="Shopping Bag (<?= $cartQty ?> items)">
+                <a href="<?= e(url('cart.php')) ?>" class="mv-icon-btn" aria-label="Shopping Bag (<?= $cartQty ?> items)">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
                         <path d="M3 6h18"/>
@@ -118,12 +119,16 @@ $cartQty     = cart_count();
         </div>
 
         <nav class="flex flex-col p-5 gap-1 flex-1 overflow-y-auto" aria-label="Mobile Navigation">
-            <a href="<?= e(url('index.php')) ?>" class="py-3.5 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Home</a>
-            <a href="<?= e(url('index.php#bestsellers')) ?>" class="py-3.5 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Shop Press-On Sets</a>
-            <a href="<?= e(url('index.php#shade-stage')) ?>" class="py-3.5 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Live Shade &amp; Camera Try-On</a>
-            <a href="<?= e(url('index.php#three-doors')) ?>" class="py-3.5 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Bespoke Custom Nails</a>
-            <a href="<?= e(url('index.php#quick-book')) ?>" class="py-3.5 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Book Salon Ritual</a>
-            <a href="<?= e(url('index.php#atelier-promise')) ?>" class="py-3.5 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Sizing Guide &amp; Promise</a>
+            <a href="<?= e(url('index.php')) ?>" class="py-3 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Home</a>
+            <a href="<?= e(url('shop.php')) ?>" class="py-3 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Shop Press-On Sets</a>
+            <a href="<?= e(url('try-on.php')) ?>" class="py-3 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Live Camera Virtual Try-On</a>
+            <a href="<?= e(url('custom-request.php')) ?>" class="py-3 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Bespoke Custom Nails</a>
+            <a href="<?= e(url('book.php')) ?>" class="py-3 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Book Salon Ritual</a>
+            <a href="<?= e(url('gallery.php')) ?>" class="py-3 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Lookbook Gallery</a>
+            <a href="<?= e(url('contact.php')) ?>" class="py-3 px-3 text-lg font-editorial border-b border-[#f3e6e9] hover:text-[#b80f48]" data-close-drawer>Contact &amp; FAQ</a>
+            <a href="<?= e($user ? ($user['role'] === 'admin' ? url('admin/index.php') : url('account.php')) : url('login.php')) ?>" class="py-3 px-3 text-lg font-editorial text-[#b80f48]" data-close-drawer>
+                <?= $user ? ($user['role'] === 'admin' ? 'Owner Console' : 'My Account') : 'Sign In / Register' ?>
+            </a>
         </nav>
 
         <div class="p-5 bg-[#f8ecef] border-t border-[#eadadd] space-y-2.5">

@@ -60,18 +60,18 @@ require __DIR__ . '/src/views/header.php';
 
             <!-- Thumb-Friendly Responsive CTA Group -->
             <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                <a href="#bestsellers" class="mv-btn mv-btn-primary">
+                <a href="<?= e(url('shop.php')) ?>" class="mv-btn mv-btn-primary">
                     Shop Press-On Sets
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
                     </svg>
                 </a>
-                <a href="#shade-stage" class="mv-btn mv-btn-outline-light">
+                <a href="<?= e(url('try-on.php')) ?>" class="mv-btn mv-btn-outline-light">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
                         <circle cx="12" cy="13" r="3"/>
                     </svg>
-                    Try Shades &amp; Camera Studio
+                    Open Live Camera Try-On
                 </a>
             </div>
         </div>
@@ -85,7 +85,7 @@ require __DIR__ . '/src/views/header.php';
                 <span><strong>Featured Look:</strong> Ruby Satin Couture Almond — <?= e(format_aud(38)) ?></span>
             </div>
             <div class="flex items-center gap-5 font-medium">
-                <a href="#quick-book" class="text-[#b80f48] hover:underline underline-offset-4">Book Salon Ritual →</a>
+                <a href="<?= e(url('book.php')) ?>" class="text-[#b80f48] hover:underline underline-offset-4">Book Salon Ritual →</a>
                 <button type="button" class="text-[#26131a] hover:text-[#b80f48] cursor-pointer bg-transparent border-0 p-0 font-medium" data-open-ai>
                     Ask AI Stylist
                 </button>
@@ -112,7 +112,7 @@ require __DIR__ . '/src/views/header.php';
 
     <div class="mv-portals-grid">
         <!-- Portal 01: Ready-to-Wear Press-On Boutique -->
-        <a href="#bestsellers" class="mv-portal-card group">
+        <a href="<?= e(url('shop.php')) ?>" class="mv-portal-card group">
             <img src="<?= e(asset('images/portal-pressons.jpg')) ?>"
                  alt="Graceful hands wearing sheer rose-blush glazed almond press-on nails on silk satin"
                  width="900"
@@ -130,7 +130,7 @@ require __DIR__ . '/src/views/header.php';
         </a>
 
         <!-- Portal 02: Custom Nail Art Quotes & Live AR Studio -->
-        <a href="#shade-stage" class="mv-portal-card group">
+        <a href="<?= e(url('custom-request.php')) ?>" class="mv-portal-card group">
             <img src="<?= e(asset('images/portal-custom-ar.jpg')) ?>"
                  alt="Couture ruby-crimson almond nails with fine gold-leaf detail against burgundy velvet"
                  width="900"
@@ -139,16 +139,16 @@ require __DIR__ . '/src/views/header.php';
             <div class="mv-portal-overlay" aria-hidden="true"></div>
             <div class="relative z-10 p-6 sm:p-7 space-y-2">
                 <span class="text-xs tracking-[0.18em] uppercase text-[#f4d4de]">02 / Bespoke &amp; Live AR</span>
-                <h3 class="font-editorial text-2xl sm:text-3xl text-white m-0">Custom Studio &amp; Try-On</h3>
+                <h3 class="font-editorial text-2xl sm:text-3xl text-white m-0">Custom Studio &amp; Quotes</h3>
                 <p class="text-sm text-[#f3e3e8] m-0">Submit 10-finger measurements &amp; inspiration photos privately — production starts only after you approve your quote.</p>
                 <span class="inline-flex items-center gap-1.5 pt-2 text-xs font-semibold uppercase tracking-widest text-white group-hover:text-[#f4c6d5]">
-                    Preview Shades Live →
+                    Open Custom Studio →
                 </span>
             </div>
         </a>
 
         <!-- Portal 03: Private Salon Appointments -->
-        <a href="#quick-book" class="mv-portal-card group">
+        <a href="<?= e(url('book.php')) ?>" class="mv-portal-card group">
             <img src="<?= e(asset('images/portal-salon.jpg')) ?>"
                  alt="Sunlit Parisian luxury ladies manicure salon table with cream marble and pink garden roses"
                  width="900"
@@ -160,7 +160,7 @@ require __DIR__ . '/src/views/header.php';
                 <h3 class="font-editorial text-2xl sm:text-3xl text-white m-0">Private Salon Booking</h3>
                 <p class="text-sm text-[#f3e3e8] m-0">Choose your treatment, artist, and live open slot with conflict-safe confirmation.</p>
                 <span class="inline-flex items-center gap-1.5 pt-2 text-xs font-semibold uppercase tracking-widest text-white group-hover:text-[#f4c6d5]">
-                    Check Open Slots →
+                    Book Live Slot →
                 </span>
             </div>
         </a>
@@ -249,8 +249,8 @@ require __DIR__ . '/src/views/header.php';
                     </p>
                     <p id="stage-shade-stock" class="text-xs font-medium text-[#2d6a4f] m-0">32 sets in stock</p>
                     <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-                        <a href="#bestsellers" class="mv-btn mv-btn-primary flex-1 text-center">Shop This Set</a>
-                        <button type="button" class="mv-btn mv-btn-outline flex-1" data-open-ai>Sizing Help</button>
+                        <a href="<?= e(url('try-on.php')) ?>" class="mv-btn mv-btn-primary flex-1 text-center">Try Live on Camera</a>
+                        <a href="<?= e(url('shop.php')) ?>" class="mv-btn mv-btn-outline flex-1 text-center">Shop All Sets</a>
                     </div>
                 </div>
             </div>
@@ -324,8 +324,8 @@ require __DIR__ . '/src/views/header.php';
                         </div>
 
                         <div class="grid grid-cols-2 gap-2">
-                            <a href="#shade-stage" class="mv-btn mv-btn-outline !min-h-[42px] !px-3 !text-xs">Preview Live</a>
-                            <a href="#quick-book" class="mv-btn mv-btn-dark !min-h-[42px] !px-3 !text-xs">Select Variant</a>
+                            <a href="<?= e(url('try-on.php?hex=' . urlencode($product['swatches'][0]['colour_hex'] ?? '#9E0B3B') . '&shape=' . urlencode($product['primary_shape']) . '&finish=' . urlencode($product['primary_finish']) . '&name=' . urlencode($product['name']))) ?>" class="mv-btn mv-btn-outline !min-h-[42px] !px-3 !text-xs">Try on Hand</a>
+                            <a href="<?= e(url('product.php?slug=' . urlencode($product['slug']))) ?>" class="mv-btn mv-btn-dark !min-h-[42px] !px-3 !text-xs">Select Variant</a>
                         </div>
                     </div>
                 </div>
@@ -348,7 +348,7 @@ require __DIR__ . '/src/views/header.php';
             </p>
         </div>
 
-        <form id="home-quick-book-form" class="mv-booking-form-grid" novalidate>
+        <form id="home-quick-book-form" method="get" action="<?= e(url('book.php')) ?>" class="mv-booking-form-grid">
             <!-- Treatment Selector -->
             <div>
                 <label for="qb-service" class="block text-xs font-semibold uppercase tracking-wider text-[#e8d2d9] mb-2">

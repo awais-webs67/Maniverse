@@ -157,43 +157,25 @@ function initShadePreviewStage() {
 }
 
 /**
- * 4. Salon Quick-Book Ribbon Feedback
- * Validates selected service, artist, and date and displays available preview slots.
+ * 4. Salon Quick-Book Ribbon -> Redirects cleanly to book.php with selected params
  */
 function initQuickBookForm() {
-    const form     = document.getElementById('home-quick-book-form');
-    const feedback = document.getElementById('quick-book-feedback');
-    if (!form || !feedback) {
+    const form = document.getElementById('home-quick-book-form');
+    if (!form) {
         return;
     }
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const serviceEl = form.querySelector('#qb-service');
-        const techEl    = form.querySelector('#qb-tech');
-        const dateEl    = form.querySelector('#qb-date');
-
-        const serviceName = serviceEl?.options[serviceEl.selectedIndex]?.text || 'Selected service';
-        const techName    = techEl?.options[techEl.selectedIndex]?.text || 'Selected artist';
-        const dateVal     = dateEl?.value || '';
-
-        if (!dateVal) {
-            feedback.textContent = 'Please select your preferred appointment date first.';
-            feedback.classList.remove('hidden');
-            dateEl?.focus();
-            return;
-        }
-
-        // Prevent Sunday selection since regular salon shifts run Monday–Saturday
-        const pickedDay = new Date(dateVal + 'T12:00:00').getDay();
-        if (pickedDay === 0) {
-            feedback.textContent = 'Our studio is open Mon–Sat (9:30 AM – 6:00 PM). Please pick a weekday or Saturday.';
-            feedback.classList.remove('hidden');
-            return;
-        }
-
-        feedback.textContent = `Open slots preview for ${techName} (${serviceName}) on ${dateVal}: 10:00 AM • 11:30 AM • 2:00 PM • 3:45 PM. Full real-time InnoDB slot locking launches in Phase 4!`;
-        feedback.classList.remove('hidden');
+        const serviceId = form.querySelector('#qb-service')?.value || '';
+        const techId    = form.querySelector('#qb-tech')?.value || '';
+        const dateVal   = form.querySelector('#qb-date')?.value || '';
+        const params    = new URLSearchParams({
+            service_id: serviceId,
+            technician_id: techId,
+            date: dateVal,
+        });
+        window.location.href = (form.getAttribute('action') || 'book.php') + '?' + params.toString();
     });
 }
 
